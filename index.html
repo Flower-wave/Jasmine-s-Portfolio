@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jasmine Chinn | Visual Graphic Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #3f437d;
+      --violet: #6767b4;
+      --violet-dark: #4a4b92;
+      --violet-soft: #ececf8;
+      --line: #c8c8ee;
+      --paper: #fbfbff;
+      --white: #ffffff;
+      --shadow: 0 16px 36px rgba(64, 66, 126, 0.14);
+      --small-shadow: 0 7px 18px rgba(64, 66, 126, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Poppins, "Avenir Next", Avenir, "Trebuchet MS", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 16% 8%, rgba(118, 118, 189, 0.16), transparent 28%),
+        linear-gradient(180deg, #fdfcff 0%, #f4f4fb 48%, #ffffff 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 2px solid rgba(103, 103, 180, 0.24);
+      background: rgba(255, 252, 255, 0.92);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 5px 18px rgba(64, 66, 126, 0.08);
+    }
+
+    .nav-wrap {
+      width: min(1130px, calc(100% - 32px));
+      min-height: 86px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: max-content;
+    }
+
+    .mark {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      color: var(--violet);
+    }
+
+    .brand-name {
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(14px, 2.5vw, 34px);
+      font-weight: 700;
+      color: var(--violet-dark);
+    }
+
+    .nav-links > a,
+    .nav-trigger {
+      display: grid;
+      justify-items: center;
+      gap: 4px;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      background: transparent;
+      font: inherit;
+      font-size: 0.98rem;
+      line-height: 1.05;
+      cursor: pointer;
+      transition: transform 180ms ease, color 180ms ease;
+    }
+
+    .nav-links > a:hover,
+    .nav-links > a:focus-visible,
+    .nav-trigger:hover,
+    .nav-trigger:focus-visible {
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .nav-links svg {
+      width: 24px;
+      height: 24px;
+      stroke-width: 1.8;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .nav-label::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: translateY(-2px) rotate(45deg);
+    }
+
+    .dropdown {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 14px);
+      width: 205px;
+      display: grid;
+      gap: 5px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: var(--small-shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 8px);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .dropdown::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -16px;
+      height: 16px;
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--violet-dark);
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.15;
+      text-align: left;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .dropdown a:hover,
+    .dropdown a:focus-visible {
+      color: var(--ink);
+      background: var(--violet-soft);
+      outline: none;
+    }
+
+    .nav-item:hover .dropdown,
+    .nav-item:focus-within .dropdown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 500px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 430px);
+      align-items: center;
+      gap: clamp(34px, 7vw, 100px);
+      padding: 18px 0 52px;
+    }
+
+    .eyebrow {
+      width: min(330px, 100%);
+      margin: 0 0 16px;
+      padding: 5px 22px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--violet);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 11px 9px 18px rgba(82, 82, 144, 0.08);
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 4vw, 2.95rem);
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .accent {
+      color: var(--violet);
+    }
+
+    .tagline {
+      max-width: 470px;
+      margin: 34px 0 17px;
+      font-size: clamp(1.35rem, 2.7vw, 2rem);
+      line-height: 1.28;
+      font-weight: 800;
+    }
+
+    .rule {
+      width: 92px;
+      height: 3px;
+      margin: 0 0 14px;
+      background: var(--violet);
+      border-radius: 999px;
+    }
+
+    .skills-title {
+      margin: 0 0 9px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      max-width: 470px;
+      gap: 7px 9px;
+      padding: 0;
+      margin: 0 0 22px;
+      list-style: none;
+    }
+
+    .skills li {
+      min-height: 24px;
+      padding: 3px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--violet);
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .button {
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 0 27px;
+      border: 2px solid var(--violet-dark);
+      border-radius: 999px;
+      background: linear-gradient(180deg, #7778bd 0%, #55569f 100%);
+      color: white;
+      box-shadow: var(--small-shadow), inset 0 2px 3px rgba(255, 255, 255, 0.22);
+      font-weight: 800;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 11px 24px rgba(64, 66, 126, 0.27);
+    }
+
+    .icon-button {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: inline-grid;
+      place-items: center;
+      border: 2px solid var(--violet-dark);
+      color: #fff;
+      background: linear-gradient(180deg, #7778bd 0%, #55569f 100%);
+      box-shadow: var(--small-shadow), inset 0 2px 3px rgba(255, 255, 255, 0.22);
+      transition: transform 180ms ease;
+    }
+
+    .icon-button:hover,
+    .icon-button:focus-visible {
+      transform: translateY(-2px);
+    }
+
+    .portrait-card {
+      justify-self: center;
+      width: min(100%, 390px);
+      aspect-ratio: 3 / 4;
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(103, 103, 180, 0.28)),
+        linear-gradient(135deg, #f4f5fb 0%, #dadcf0 52%, #ffffff 100%);
+    }
+
+    .portrait-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .portrait-card img[src=""] {
+      display: none;
+    }
+
+    .portrait-card.missing-photo::before {
+      content: "JC";
+      position: absolute;
+      inset: 34px;
+      display: grid;
+      place-items: center;
+      border: 2px dashed rgba(103, 103, 180, 0.38);
+      border-radius: 22px;
+      color: rgba(74, 75, 146, 0.55);
+      font-size: clamp(4rem, 13vw, 7rem);
+      font-weight: 900;
+    }
+
+    section {
+      padding: 32px 0 10px;
+    }
+
+    .anchor-target {
+      position: relative;
+      top: -110px;
+      display: block;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .section-title {
+      margin: 0 0 24px;
+      color: var(--violet);
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      line-height: 1.1;
+      text-align: center;
+      font-weight: 900;
+    }
+
+    .section-title::after {
+      content: "";
+      width: 88px;
+      height: 3px;
+      display: block;
+      margin: 8px auto 0;
+      border-radius: 999px;
+      background: var(--violet);
+    }
+
+    .clients {
+      margin-top: 16px;
+      padding: 10px 0 26px;
+      width: min(1280px, calc(100vw - 44px));
+      margin-left: calc((100% - min(1280px, calc(100vw - 44px))) / 2);
+    }
+
+    .client-panel {
+      min-height: 178px;
+      display: grid;
+      align-items: center;
+      gap: 22px;
+      grid-template-columns: repeat(5, minmax(130px, 1fr));
+      padding: 34px 42px;
+      border: 1px solid #eeeeff;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 8px 18px rgba(55, 57, 103, 0.16);
+    }
+
+    .client-logo {
+      min-height: 70px;
+      display: grid;
+      place-items: center;
+      color: #111;
+      font-family: "Avenir Next", Avenir, "Trebuchet MS", Arial, sans-serif;
+      text-align: center;
+      font-weight: 900;
+      line-height: 1.02;
+    }
+
+    .client-logo span {
+      color: #5a92bf;
+      font-size: 0.78em;
+      font-weight: 700;
+    }
+
+    .client-logo.splash {
+      color: #d11337;
+      font-size: 1.8rem;
+    }
+
+    .client-logo.boxing {
+      transform: rotate(-5deg);
+      font-size: 1.45rem;
+      font-style: italic;
+    }
+
+    .client-logo.kuma {
+      color: #c91827;
+      font-size: 1.75rem;
+      text-shadow: 1px 1px 0 #111;
+    }
+
+    .client-logo.first-night {
+      width: 118px;
+      min-height: 96px;
+      justify-self: center;
+      padding: 12px 8px;
+      overflow: hidden;
+      color: white;
+      background: linear-gradient(180deg, #6bb2bc, #303459);
+      font-family: Georgia, serif;
+      font-size: 0.98rem;
+      line-height: 1.05;
+      letter-spacing: 0.5px;
+    }
+
+    .client-logo.hope {
+      color: #76569d;
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(22px, 3vw, 34px);
+      padding-bottom: 26px;
+    }
+
+    .work-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 20px rgba(64, 66, 126, 0.2);
+    }
+
+    .work-card h3 {
+      min-height: 53px;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(1.22rem, 2vw, 1.65rem);
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .work-art {
+      height: 224px;
+      position: relative;
+      overflow: hidden;
+      background: #efd2ab;
+    }
+
+    .work-art.ux {
+      background:
+        radial-gradient(circle at 18% 90%, #4f665d 0 11%, transparent 12%),
+        linear-gradient(135deg, #f3c895 0%, #f7dfbe 50%, #415a51 50%, #22332d 100%);
+    }
+
+    .phone {
+      position: absolute;
+      width: 92px;
+      height: 188px;
+      border: 8px solid #202b2a;
+      border-radius: 20px;
+      background:
+        linear-gradient(#f4911f 0 18%, transparent 18%),
+        repeating-linear-gradient(0deg, #fff2d9 0 20px, #f9b84e 20px 27px);
+      box-shadow: 0 9px 16px rgba(0, 0, 0, 0.22);
+      transform: rotate(-28deg);
+    }
+
+    .phone.one {
+      left: 70px;
+      top: 20px;
+    }
+
+    .phone.two {
+      right: 60px;
+      top: 26px;
+      transform: rotate(26deg);
+    }
+
+    .phone.three {
+      left: 172px;
+      top: 74px;
+      transform: rotate(7deg);
+    }
+
+    .work-art.social {
+      background:
+        linear-gradient(90deg, #395b81 0 46%, #fafafa 46% 100%);
+    }
+
+    .social-panel {
+      position: absolute;
+      inset: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      color: white;
+      font-weight: 900;
+    }
+
+    .post-copy {
+      padding: 18px 6px;
+      font-size: 1.35rem;
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    .gear {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #f58231;
+      box-shadow: 58px 20px 0 #356fa8, 112px 2px 0 #912a64;
+      left: 28px;
+      bottom: 24px;
+    }
+
+    .checklist {
+      color: #343a55;
+      font-size: 0.55rem;
+      font-weight: 700;
+      line-height: 1.3;
+      padding: 8px 0 0;
+    }
+
+    .checklist div {
+      height: 7px;
+      margin-bottom: 4px;
+      background: #30364d;
+      border-radius: 99px;
+      opacity: 0.76;
+    }
+
+    .work-art.animation {
+      background:
+        linear-gradient(90deg, #ec1e29 0 16%, transparent 16% 84%, #ec1e29 84%),
+        repeating-linear-gradient(90deg, rgba(64, 172, 147, 0.35) 0 20px, rgba(64, 172, 147, 0.12) 20px 40px),
+        #86d5bd;
+    }
+
+    .lantern {
+      position: absolute;
+      top: 15px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #f2362e;
+      box-shadow: inset 0 0 0 5px #e7b02f;
+    }
+
+    .lantern.left {
+      left: 42px;
+    }
+
+    .lantern.right {
+      right: 42px;
+    }
+
+    .banner {
+      position: absolute;
+      left: 50%;
+      top: 30px;
+      width: 180px;
+      min-height: 86px;
+      display: grid;
+      place-items: center;
+      padding: 10px 16px;
+      color: #fff232;
+      background: #f2362e;
+      border: 5px solid #f3c431;
+      transform: translateX(-50%);
+      text-align: center;
+      font-size: 1.12rem;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+
+    .horse {
+      position: absolute;
+      left: 50%;
+      bottom: -4px;
+      width: 118px;
+      height: 122px;
+      border-radius: 60% 42% 38% 42%;
+      background: #b87838;
+      border: 5px solid #232323;
+      transform: translateX(-50%) rotate(-8deg);
+    }
+
+    .horse::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 8px;
+      width: 44px;
+      height: 110px;
+      border-radius: 50%;
+      background: #1f2029;
+      box-shadow: -17px 18px 0 #1f2029;
+    }
+
+    .horse::after {
+      content: "";
+      position: absolute;
+      right: 22px;
+      top: 35px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #111;
+      box-shadow: 28px 28px 0 -3px #111;
+    }
+
+    .work-body {
+      min-height: 155px;
+      display: grid;
+      align-content: start;
+      justify-items: center;
+      padding: 13px 28px 24px;
+      text-align: center;
+    }
+
+    .work-body h4 {
+      margin: 0 0 4px;
+      color: var(--violet);
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .work-body p {
+      min-height: 40px;
+      margin: 0 0 18px;
+      color: #666575;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .case-link {
+      min-width: 206px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      padding: 0 22px;
+      border: 2px solid var(--violet-dark);
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(180deg, #7475bd 0%, #5354a0 100%);
+      box-shadow: var(--small-shadow), inset 0 2px 3px rgba(255, 255, 255, 0.22);
+      font-weight: 900;
+    }
+
+    .site-footer {
+      margin-top: 10px;
+      background: linear-gradient(180deg, #6162aa 0%, #9292c9 100%);
+      color: white;
+    }
+
+    .footer-wrap {
+      width: min(1120px, calc(100% - 32px));
+      min-height: 220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      align-items: center;
+      gap: 40px;
+      padding: 34px 0;
+    }
+
+    .site-footer h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 3vw, 2.35rem);
+      line-height: 1.05;
+    }
+
+    .contact-lines {
+      display: grid;
+      gap: 8px;
+      font-weight: 800;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 44px;
+      max-width: 290px;
+      font-weight: 800;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 880px) {
+      .nav-wrap {
+        min-height: auto;
+        padding: 16px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .nav-links > a,
+      .nav-trigger {
+        min-width: 72px;
+        font-size: 0.83rem;
+      }
+
+      .dropdown {
+        left: 0;
+        transform: translate(0, 8px);
+      }
+
+      .nav-item:hover .dropdown,
+      .nav-item:focus-within .dropdown {
+        transform: translate(0, 0);
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 30px;
+      }
+
+      .portrait-card {
+        order: -1;
+        width: min(320px, 86vw);
+      }
+
+      .client-panel {
+        grid-template-columns: repeat(2, minmax(130px, 1fr));
+      }
+
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      main,
+      .nav-wrap,
+      .footer-wrap {
+        width: min(100% - 22px, 1120px);
+      }
+
+      .brand {
+        gap: 9px;
+      }
+
+      .mark {
+        width: 44px;
+        height: 44px;
+      }
+
+      .hero {
+        gap: 28px;
+        min-height: auto;
+        padding-bottom: 30px;
+      }
+
+      .actions {
+        align-items: stretch;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .client-panel {
+        grid-template-columns: 1fr;
+        padding: 24px 18px;
+      }
+
+      .work-art {
+        height: 196px;
+      }
+
+      .phone.one {
+        left: 34px;
+      }
+
+      .phone.two {
+        right: 26px;
+      }
+
+      .phone.three {
+        left: 132px;
+      }
+
+      .footer-wrap {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 26px;
+      }
+
+      .footer-links {
+        gap: 8px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="Jasmine Chinn home">
+        <img src = "logo_lavendar-8.png" alt="JC logo" class="mark">
+        <span class="brand-name">Jasmine Chinn</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Portfolio navigation">
+        <div class="nav-item">
+          <a class="nav-trigger" href="socialmedia.html" aria-haspopup="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 6h10v8H4z"></path><path d="M16 10h4v8h-8v-2"></path><path d="M7 18h3"></path></svg>
+            <span class="nav-label">Social Media</span>
+          </a>
+          <div class="dropdown" aria-label="Social media portfolio links">
+            <a href="socialmedia.html#recreation-center">Recreation Center</a>
+            <a href="socialmedia.html#asian-liver-center">Asian Liver Center</a>
+            <a href="socialmedia.html#boxing-strong">Boxing Strong</a>
+          </div>
+        </div>
+        <a href="uxandui.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"></rect><path d="M11 18h2"></path></svg>
+          <span>UX/UI</span>
+        </a>
+        <div class="nav-item">
+          <a class="nav-trigger" href="brand.html" aria-haspopup="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 20h4l11-11a3 3 0 0 0-4-4L4 16z"></path><path d="M13 7l4 4"></path></svg>
+            <span class="nav-label">Brand</span>
+          </a>
+          <div class="dropdown" aria-label="Brand portfolio links">
+            <a href="brand.html#sushi-kuma">Sushi Kuma</a>
+            <a href="brand.html#safe-harbor-center">Safe Harbor Center</a>
+            <a href="brand.html#holding-onto-hope">Holding onto Hope</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-trigger" href="print.html" aria-haspopup="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9V3h12v6"></path><rect x="5" y="13" width="14" height="8"></rect><path d="M4 9h16v7h-1M5 16H4"></path></svg>
+            <span class="nav-label">Print</span>
+          </a>
+          <div class="dropdown" aria-label="Print portfolio links">
+            <a href="print.html#asian-liver-center">Asian Liver Center</a>
+            <a href="print.html#recreation-center">Recreation Center</a>
+            <a href="print.html#first-night-monterey">First Night Monterey</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-trigger" href="animation.html" aria-haspopup="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+            <span class="nav-label">Animation</span>
+          </a>
+          <div class="dropdown" aria-label="Animation portfolio links">
+            <a href="animation.html#chinese-new-year">Chinese New Year</a>
+            <a href="animation.html#christmas">Christmas</a>
+            <a href="animation.html#world-hepatitis-day">World Hepatitis Day</a>
+            <a href="animation.html#hepatitis-testing-day">Hepatitis Testing Day</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-label="Introduction">
+      <div>
+        <p class="eyebrow">Visual Graphic Designer</p>
+        <h1>Hi, I am <span class="accent">Jasmine Chinn</span></h1>
+        <p class="tagline">I design visuals that inform, inspire, and connect</p>
+        <div class="rule"></div>
+        <p class="skills-title">Skills</p>
+        <ul class="skills">
+          <li>Illustrator</li>
+          <li>Photoshop</li>
+          <li>Premiere Pro</li>
+          <li>Figma</li>
+          <li>InDesign</li>
+          <li>After Effects</li>
+          <li>ChatGPT</li>
+          <li>CapCut AI</li>
+          <li>Microsoft Office Suite</li>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>Wix</li>
+          <li>XD</li>
+        </ul>
+        <div class="actions">
+          <a class="button" href="Jasmine_Chinn_Resume.pdf">
+            <span>View Resume</span>
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 20h14"></path></svg>
+          </a>
+          <a class="icon-button" href="https://www.linkedin.com/in/jasmine-chinn/" aria-label="LinkedIn">
+            <strong>in</strong>
+          </a>
+          <a class="icon-button" href="https://www.instagram.com/jc_designs25/" aria-label="Instagram">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"></rect><circle cx="12" cy="12" r="3.5"></circle><path d="M17 7h.01"></path></svg>
+          </a>
+        </div>
+      </div>
+
+      <figure class="portrait-card" aria-label="Jasmine Chinn portrait">
+        <img src="jasmine'sheroshot.JPG" alt="Jasmine Chinn in graduation regalia" onerror="this.remove(); this.parentElement.classList.add('missing-photo');">
+      </figure>
+    </section>
+
+    <section class="clients" aria-labelledby="clients-title">
+      <h2 class="section-title" id="clients-title">Happy Clients</h2>
+      <div class="client-panel">
+        <div class="client-logo"><span class="splash"></span> ASIAN LIVER CENTER<br><span>at Stanford University</span></div>
+        <div class="client-logo">Cal State<br><span>Monterey Bay Recreation</span></div>
+        <div class="client-logo boxing">BOXING<br>STRONG</div>
+        <div class="client-logo kuma">SUSHI<br>KUMA</div>
+        <div class="client-logo first-night">FIRST<br>NIGHT<br>MONTEREY</div>
+        <div class="client-logo hope">Holding on to Hope</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="work-title">
+      <span class="anchor-target" id="brand"></span>
+      <span class="anchor-target" id="print"></span>
+      <h2 class="section-title" id="work-title">Best Work</h2>
+      <div class="work-grid">
+        <article class="work-card" id="ux">
+          <h3>UX/ UI Design</h3>
+          <div class="work-art ux" aria-hidden="true">
+           <img src="capypal_2026_mockup.jpg" alt="Capypal app mockup" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div class="work-body">
+            <h4>ADHD app for college students</h4>
+            <p>Designed user-friendly app to help them get organized and on task.</p>
+            <a class="case-link" href="uxandui.html">Case Study <span aria-hidden="true">-&gt;</span></a>
+          </div>
+        </article>
+
+        <article class="work-card" id="social">
+          <h3>Social Media</h3>
+          <div class="work-art social" aria-hidden="true">
+              <img src="recreation_socialpost.png" alt="Recreation social media post" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+          <div class="work-body">
+            <h4>Created posts for Recreation</h4>
+            <p>Designed a social media carousel for rental pricing for students to be aware.</p>
+            <a class="case-link" href="socialmedia.html#recreation-center">Case Study <span aria-hidden="true">-&gt;</span></a>
+          </div>
+        </article>
+
+        <article class="work-card" id="animation">
+          <h3>Animation</h3>
+          <div class="work-art animation" aria-hidden="true">
+            <img src="Chinese_New_Year_post.jpg" alt="Chinese New Year post" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div class="work-body">
+            <h4>Year of the Horse animation</h4>
+            <p>Animated a greeting celebration for the Chinese New Year on social media.</p>
+            <a class="case-link" href="animation.html">Case Study <span aria-hidden="true">-&gt;</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-wrap">
+      <div>
+        <h2>Contact Me</h2>
+        <div class="contact-lines">
+          <a href="mailto:jaschinn03@gmail.com">Email: jaschinn03@gmail.com</a>
+          <a href="https://www.linkedin.com/in/jasmine-chinn/">LinkedIn: https://www.linkedin.com/in/jasmine-chinn/</a>
+          <a href="https://www.instagram.com/jc_designs25/">Instagram: @jc_designs25</a>
+        </div>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#home">Home</a>
+          <a href="brand.html">Brand</a>
+          <a href="#social">Social Media</a>
+          <a href="print.html">Print</a>
+          <a href="uxandui.html">UX/ UI</a>
+          <a href="animation.html">Animation</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

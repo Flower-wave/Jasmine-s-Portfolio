@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media | Jasmine Chinn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #3f437d;
+      --violet: #6767b4;
+      --violet-dark: #4a4b92;
+      --violet-soft: #ececf8;
+      --line: #c8c8ee;
+      --white: #ffffff;
+      --shadow: 0 10px 22px rgba(64, 66, 126, 0.2);
+      --small-shadow: 0 7px 18px rgba(64, 66, 126, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Poppins, "Avenir Next", Avenir, "Trebuchet MS", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 4%, rgba(118, 118, 189, 0.13), transparent 25%),
+        linear-gradient(180deg, #fdfcff 0%, #f5f5fb 55%, #ffffff 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 2px solid rgba(103, 103, 180, 0.24);
+      background: rgba(255, 252, 255, 0.92);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 5px 18px rgba(64, 66, 126, 0.08);
+    }
+
+    .nav-wrap {
+      width: min(1130px, calc(100% - 32px));
+      min-height: 86px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: max-content;
+    }
+
+    .mark {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(14px, 2.5vw, 34px);
+      font-weight: 700;
+      color: var(--violet-dark);
+    }
+
+    .nav-links > a,
+    .nav-trigger {
+      display: grid;
+      justify-items: center;
+      gap: 4px;
+      color: inherit;
+      font-size: 0.98rem;
+      line-height: 1.05;
+      transition: transform 180ms ease, color 180ms ease;
+    }
+
+    .nav-links > a:hover,
+    .nav-links > a:focus-visible,
+    .nav-trigger:hover,
+    .nav-trigger:focus-visible {
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .nav-links svg {
+      width: 24px;
+      height: 24px;
+      stroke-width: 1.8;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .nav-label::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: translateY(-2px) rotate(45deg);
+    }
+
+    .dropdown {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 14px);
+      width: 205px;
+      display: grid;
+      gap: 5px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: var(--small-shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 8px);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .dropdown::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -16px;
+      height: 16px;
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--violet-dark);
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.15;
+      text-align: left;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .dropdown a:hover,
+    .dropdown a:focus-visible {
+      color: var(--ink);
+      background: var(--violet-soft);
+      outline: none;
+    }
+
+    .nav-item:hover .dropdown,
+    .nav-item:focus-within .dropdown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 38px;
+    }
+
+    .case-section + .case-section {
+      margin-top: 68px;
+      padding-top: 54px;
+      border-top: 2px solid rgba(103, 103, 180, 0.18);
+    }
+
+    .case-section {
+      scroll-margin-top: 120px;
+    }
+
+    .page-title {
+      margin: 0 0 18px;
+      color: var(--violet);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.05;
+      text-align: center;
+      font-weight: 900;
+    }
+
+    .project-title {
+      margin: 0 0 22px;
+      color: var(--violet);
+      font-size: clamp(1.35rem, 2.6vw, 2rem);
+      line-height: 1.2;
+      font-weight: 900;
+      text-align: left;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 0.7fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .insight-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: #0a0f16;
+      box-shadow: var(--shadow);
+    }
+
+    .alc-hero-grid {
+      display: grid;
+      grid-template-columns: 0.65fr 1.35fr;
+      gap: 80px;
+      align-items: stretch;
+      margin-bottom: 26px;
+    }
+
+    .alc-top-grid {
+      grid-template-columns: 0.65fr 1.35fr;
+      gap: 80px;
+    }
+
+    .donut-card {
+      min-height: 430px;
+      display: grid;
+      align-content: center;
+      gap: 26px;
+      padding: 26px;
+      border-radius: 26px;
+      color: #f5f8ff;
+      background: #0b1118;
+      box-shadow: var(--shadow);
+    }
+
+    .donut {
+      width: min(220px, 100%);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      justify-self: center;
+      border-radius: 50%;
+      background: conic-gradient(#ef39d8 0 46.2%, #763cff 46.2% 100%);
+      position: relative;
+    }
+
+    .donut::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: #0b1118;
+    }
+
+    .donut-value {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .donut-value span {
+      display: block;
+      color: #9da6b5;
+      font-size: 0.9rem;
+    }
+
+    .donut-value strong {
+      display: block;
+      margin-top: 5px;
+      color: white;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .donut-stats {
+      display: grid;
+      gap: 16px;
+      color: #dce2ee;
+      font-weight: 700;
+    }
+
+    .donut-stats div {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .donut-stats div::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-top: 7px;
+      border-radius: 50%;
+      background: #ef39d8;
+    }
+
+    .donut-stats div:nth-child(2)::before {
+      background: #763cff;
+    }
+
+    .donut-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 18px;
+      border-top: 1px solid #28303a;
+      color: #dce2ee;
+      font-weight: 800;
+    }
+
+    .alc-board {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .alc-board img {
+      width: 100%;
+      height: 100%;
+      min-height: 480px;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .alc-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 26px;
+    }
+
+    .alc-photo-card {
+      overflow: hidden;
+      min-height: 330px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .alc-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .phone-insight {
+      min-height: 330px;
+      padding: 24px 16px;
+      color: #f5f8ff;
+      background: #0b1118;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .phone-insight:last-child {
+      border-right: 0;
+    }
+
+    #recreation-center .insight-row {
+      gap: 16px;
+      overflow: visible;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    #recreation-center .phone-insight {
+      min-height: 340px;
+      overflow: hidden;
+      border: 1px solid rgba(200, 200, 238, 0.34);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    #recreation-center .phone-insight:last-child {
+      border: 1px solid rgba(200, 200, 238, 0.34);
+    }
+
+    .insight-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      font-weight: 800;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 22px;
+      color: #9da6b5;
+      font-weight: 700;
+    }
+
+    .tabs span:first-child {
+      color: #ffffff;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #ffffff;
+    }
+
+    .metric-title {
+      margin: 0 0 18px;
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .metric-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 10px 0;
+      font-weight: 800;
+    }
+
+    .legend {
+      display: flex;
+      gap: 18px;
+      margin: 18px 0 15px;
+      color: #9da6b5;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .legend span::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      display: inline-block;
+      margin-right: 6px;
+      border-radius: 50%;
+      background: #f27cdf;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      margin: 11px 0 5px;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .track {
+      height: 8px;
+      border-radius: 999px;
+      background: #28303a;
+      overflow: hidden;
+    }
+
+    .track span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: #ef75df;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .pill {
+      padding: 9px 12px;
+      border: 1px solid #2c3540;
+      border-radius: 999px;
+      color: #ffffff;
+      background: #1f2630;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .text-card {
+      min-height: 100%;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      padding: 28px 26px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: var(--shadow);
+    }
+
+    .text-card h2,
+    .overview h2 {
+      width: 100%;
+      margin: 0 0 8px;
+      color: var(--violet);
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1.08;
+    }
+
+    .text-card p,
+    .overview p {
+      margin: 0;
+      color: var(--violet);
+      font-size: clamp(1.05rem, 2vw, 1.38rem);
+      font-weight: 700;
+      line-height: 1.32;
+    }
+
+    .mini-logo {
+      width: 54px;
+      margin: 20px auto 0;
+      opacity: 0.78;
+    }
+
+    .post-overview {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .post-shot {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .post-shot img {
+      width: 100%;
+      height: 100%;
+      min-height: 350px;
+      object-fit: cover;
+    }
+
+    .instagram-card {
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      min-height: 390px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .instagram-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #asian-liver-center .instagram-card {
+      display: block;
+    }
+
+    #asian-liver-center .instagram-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 390px;
+      object-fit: contain;
+      background: #ffffff;
+    }
+
+    .instagram-caption {
+      display: grid;
+      align-content: space-between;
+      gap: 18px;
+      padding: 22px;
+      color: #2f315b;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .instagram-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #bde7df;
+      border: 2px solid #e7f6f2;
+    }
+
+    .instagram-actions {
+      display: flex;
+      gap: 14px;
+      color: #161625;
+      font-size: 1.35rem;
+    }
+
+    .alc-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .alc-photo {
+      overflow: hidden;
+      min-height: 330px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .alc-photo img {
+      width: 100%;
+      height: 100%;
+      min-height: 330px;
+      object-fit: cover;
+    }
+
+    .boxing-top-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .boxing-docs {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .boxing-doc,
+    .boxing-highlight {
+      min-height: 330px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+      color: #111;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+
+    .boxing-doc h3,
+    .boxing-highlight h3 {
+      margin: 0 0 14px;
+      color: #111;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .boxing-doc p,
+    .boxing-highlight p {
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+
+    .highlight-line {
+      display: block;
+      margin: 7px 0;
+      padding: 4px 6px;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    .highlight-green {
+      background: #7cef55;
+    }
+
+    .highlight-orange {
+      background: #ff9f3d;
+    }
+
+    .boxing-promo {
+      min-height: 390px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .boxing-banner {
+      min-height: 330px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .boxing-bottle {
+      min-height: 360px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .boxing-collage {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .boxing-collage img {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+      object-position: center 62%;
+    }
+
+    #boxing-strong .boxing-promo img,
+    #boxing-strong .boxing-banner img,
+    #boxing-strong .boxing-bottle img,
+    #boxing-strong .instagram-card > img {
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      object-fit: cover;
+    }
+
+    #boxing-strong .instagram-card {
+      display: block;
+    }
+
+    #boxing-strong .boxing-wide-row {
+      grid-template-columns: 0.72fr 1.28fr;
+    }
+
+    #boxing-strong .boxing-final-row {
+      grid-template-columns: 0.72fr 1.28fr;
+    }
+
+    #boxing-strong .boxing-promo,
+    #boxing-strong .boxing-bottle {
+      aspect-ratio: 1 / 1;
+      min-height: 0;
+    }
+
+    #boxing-strong .boxing-banner,
+    #boxing-strong .instagram-card {
+      min-height: 0;
+    }
+
+    #boxing-strong .boxing-banner {
+      aspect-ratio: 1280 / 476;
+      align-self: center;
+    }
+
+    #boxing-strong .instagram-card {
+      aspect-ratio: 2706 / 1708;
+    }
+
+    .overview {
+      display: grid;
+      align-content: center;
+      padding: 28px 30px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: var(--shadow);
+    }
+
+    .overview p + p {
+      margin-top: 28px;
+    }
+
+    .button {
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      width: fit-content;
+      margin-top: 28px;
+      padding: 0 27px;
+      border: 2px solid var(--violet-dark);
+      border-radius: 999px;
+      background: linear-gradient(180deg, #7778bd 0%, #55569f 100%);
+      color: white;
+      box-shadow: var(--small-shadow), inset 0 2px 3px rgba(255, 255, 255, 0.22);
+      font-weight: 900;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 11px 24px rgba(64, 66, 126, 0.27);
+    }
+
+    .rental-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .rental-card {
+      min-height: 330px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: #cfe3ee;
+      box-shadow: var(--shadow);
+    }
+
+    .rental-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 330px;
+      object-fit: cover;
+    }
+
+    #recreation-center .rental-card {
+      min-height: 0;
+      aspect-ratio: 1282 / 1706;
+      border-radius: 24px;
+      background: #ffffff;
+    }
+
+    #recreation-center .rental-card img {
+      min-height: 0;
+      object-fit: cover;
+    }
+
+    .rental-head {
+      min-height: 86px;
+      display: grid;
+      place-items: center;
+      padding: 13px 12px 18px;
+      color: #ffb332;
+      background: #284c7a;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .rental-head span {
+      color: #b8ee82;
+    }
+
+    .rental-body {
+      min-height: 244px;
+      display: grid;
+      align-content: start;
+      justify-items: center;
+      gap: 18px;
+      padding: 15px 14px 20px;
+      background:
+        radial-gradient(circle at 25% 85%, rgba(255, 255, 255, 0.65), transparent 30%),
+        #cfe3ee;
+    }
+
+    .item-label {
+      min-width: 150px;
+      padding: 8px 14px;
+      border: 2px solid #284c7a;
+      border-radius: 999px;
+      color: #183056;
+      background: #ffffff;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .gear-art {
+      width: 100%;
+      min-height: 145px;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      gap: 10px;
+      color: #284c7a;
+      font-size: 4.8rem;
+      font-weight: 900;
+    }
+
+    .board-art,
+    .bike-art,
+    .cooler-art {
+      position: relative;
+      width: 150px;
+      height: 140px;
+    }
+
+    .board-art::before {
+      content: "";
+      position: absolute;
+      left: 54px;
+      top: 8px;
+      width: 44px;
+      height: 126px;
+      border-radius: 50% 50% 44% 44%;
+      background: linear-gradient(90deg, #2b77b5 0 50%, #94c747 50%);
+      box-shadow: 20px 8px 0 -5px #1f375d;
+    }
+
+    .bike-art::before,
+    .bike-art::after {
+      content: "";
+      position: absolute;
+      bottom: 20px;
+      width: 58px;
+      height: 58px;
+      border: 5px solid #284c7a;
+      border-radius: 50%;
+      background: transparent;
+    }
+
+    .bike-art::before {
+      left: 10px;
+    }
+
+    .bike-art::after {
+      right: 10px;
+    }
+
+    .cooler-art::before,
+    .cooler-art::after {
+      content: "";
+      position: absolute;
+      bottom: 18px;
+      border-radius: 10px;
+      background: #e64d49;
+    }
+
+    .cooler-art::before {
+      left: 6px;
+      width: 70px;
+      height: 62px;
+    }
+
+    .cooler-art::after {
+      right: 6px;
+      width: 48px;
+      height: 86px;
+      background: #3d75c0;
+    }
+
+    .sleeping-bag {
+      width: 36px;
+      height: 142px;
+      border-radius: 28px 28px 9px 9px;
+      background: #e85ab3;
+      box-shadow: 45px 0 #4d4d58, 90px 0 #ff7a2c, 135px 0 #35a6dc;
+    }
+
+    .tent {
+      width: 145px;
+      height: 112px;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      background: linear-gradient(135deg, #ff8f24 0 50%, #70ca39 50%);
+    }
+
+    .backpack {
+      width: 80px;
+      height: 128px;
+      border-radius: 28px 28px 16px 16px;
+      background: #7d4032;
+      box-shadow: 100px 18px 0 -8px #22242c;
+    }
+
+    .visit-photo {
+      min-height: 244px;
+      display: grid;
+      align-content: end;
+      padding: 0;
+      background:
+        linear-gradient(180deg, rgba(40, 76, 122, 0) 0 57%, #284c7a 57% 100%),
+        linear-gradient(135deg, #f2d19c, #6c8db2);
+    }
+
+    .visit-person {
+      width: 100px;
+      height: 122px;
+      margin: 24px auto 12px;
+      border-radius: 48% 48% 16px 16px;
+      background: #1f2630;
+      position: relative;
+    }
+
+    .visit-person::before {
+      content: "";
+      position: absolute;
+      left: 25px;
+      top: -12px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #d99b67;
+    }
+
+    .visit-caption {
+      padding: 14px;
+      color: #ffffff;
+      background: #284c7a;
+      font-size: 1.08rem;
+      font-weight: 900;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    .site-footer {
+      background: linear-gradient(180deg, #6162aa 0%, #9292c9 100%);
+      color: white;
+    }
+
+    .footer-wrap {
+      width: min(1120px, calc(100% - 32px));
+      min-height: 220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      align-items: center;
+      gap: 40px;
+      padding: 34px 0;
+    }
+
+    .site-footer h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 3vw, 2.35rem);
+      line-height: 1.05;
+    }
+
+    .contact-lines {
+      display: grid;
+      gap: 8px;
+      font-weight: 800;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 44px;
+      max-width: 290px;
+      font-weight: 800;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .nav-wrap {
+        min-height: auto;
+        padding: 16px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .nav-links > a,
+      .nav-trigger {
+        min-width: 72px;
+        font-size: 0.83rem;
+      }
+
+      .dropdown {
+        left: 0;
+        transform: translate(0, 8px);
+      }
+
+      .nav-item:hover .dropdown,
+      .nav-item:focus-within .dropdown {
+        transform: translate(0, 0);
+      }
+
+      .case-grid,
+      .post-overview,
+      .alc-pair,
+      .instagram-card,
+      .boxing-top-grid,
+      .boxing-docs,
+      #boxing-strong .boxing-wide-row,
+      #boxing-strong .boxing-final-row,
+      .alc-hero-grid,
+      .alc-details {
+        grid-template-columns: 1fr;
+      }
+
+      .alc-hero-grid {
+        gap: 24px;
+      }
+
+      .rental-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      main,
+      .nav-wrap,
+      .footer-wrap {
+        width: min(100% - 22px, 1120px);
+      }
+
+      .brand {
+        gap: 9px;
+      }
+
+      .mark {
+        width: 44px;
+        height: 44px;
+      }
+
+      .insight-row {
+        grid-template-columns: 1fr;
+      }
+
+      .phone-insight {
+        min-height: 285px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .phone-insight:last-child {
+        border-bottom: 0;
+      }
+
+      .rental-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-wrap {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 26px;
+      }
+
+      .footer-links {
+        gap: 8px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Jasmine Chinn home">
+        <img src="logo_lavendar-8.png" alt="JC logo" class="mark">
+        <span class="brand-name">Jasmine Chinn</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Portfolio navigation">
+        <div class="nav-item">
+          <a class="nav-trigger" href="socialmedia.html" aria-haspopup="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 6h10v8H4z"></path><path d="M16 10h4v8h-8v-2"></path><path d="M7 18h3"></path></svg>
+            <span class="nav-label">Social Media</span>
+          </a>
+          <div class="dropdown" aria-label="Social media portfolio links">
+            <a href="socialmedia.html#recreation-center">Recreation Center</a>
+            <a href="socialmedia.html#asian-liver-center">Asian Liver Center</a>
+            <a href="socialmedia.html#boxing-strong">Boxing Strong</a>
+          </div>
+        </div>
+        <a href="uxandui.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"></rect><path d="M11 18h2"></path></svg>
+          <span>UX/UI</span>
+        </a>
+        <div class="nav-item">
+          <a class="nav-trigger" href="brand.html" aria-haspopup="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 20h4l11-11a3 3 0 0 0-4-4L4 16z"></path><path d="M13 7l4 4"></path></svg>
+            <span class="nav-label">Brand</span>
+          </a>
+          <div class="dropdown" aria-label="Brand portfolio links">
+            <a href="brand.html#sushi-kuma">Sushi Kuma</a>
+            <a href="brand.html#safe-harbor-center">Safe Harbor Center</a>
+            <a href="brand.html#holding-onto-hope">Holding onto Hope</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-trigger" href="print.html" aria-haspopup="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9V3h12v6"></path><rect x="5" y="13" width="14" height="8"></rect><path d="M4 9h16v7h-1M5 16H4"></path></svg>
+            <span class="nav-label">Print</span>
+          </a>
+          <div class="dropdown" aria-label="Print portfolio links">
+            <a href="print.html#asian-liver-center">Asian Liver Center</a>
+            <a href="print.html#recreation-center">Recreation Center</a>
+            <a href="print.html#first-night-monterey">First Night Monterey</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-trigger" href="animation.html" aria-haspopup="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+            <span class="nav-label">Animation</span>
+          </a>
+          <div class="dropdown" aria-label="Animation portfolio links">
+            <a href="animation.html#chinese-new-year">Chinese New Year</a>
+            <a href="animation.html#christmas">Christmas</a>
+            <a href="animation.html#world-hepatitis-day">World Hepatitis Day</a>
+            <a href="animation.html#hepatitis-testing-day">Hepatitis Testing Day</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-section" id="recreation-center" aria-labelledby="recreation-title">
+      <h1 class="page-title">Social Media</h1>
+      <h2 class="project-title" id="recreation-title">California State Monterey Bay University Recreation Center | Social Media</h2>
+
+      <div class="case-grid">
+        <div class="insight-row" aria-label="Instagram analytics mockup">
+          <article class="phone-insight">
+            <div class="insight-top"><span>&lt;</span><span>Insights</span><span>i</span></div>
+            <div class="tabs"><span>Overview</span><span>Content</span><span>Audience</span></div>
+            <h3 class="metric-title">Views by content type</h3>
+            <div class="metric-line"><span>Accounts reached</span><strong>3,618</strong></div>
+            <div class="legend"><span>Followers</span><span>Non-followers</span></div>
+            <div class="bar-label"><span>Posts</span><span>6.6K</span></div>
+            <div class="track"><span style="width: 92%;"></span></div>
+            <div class="bar-label"><span>Stories</span><span>411</span></div>
+            <div class="track"><span style="width: 28%;"></span></div>
+          </article>
+
+          <article class="phone-insight">
+            <div class="insight-top"><span>Reels</span><span>76</span></div>
+            <div class="metric-line"><span>Live videos</span><strong>0</strong></div>
+            <h3 class="metric-title">Interactions by content type</h3>
+            <div class="pill-row">
+              <span class="pill">All</span>
+              <span class="pill">Likes</span>
+              <span class="pill">Comments</span>
+            </div>
+            <div class="legend"><span>Followers</span><span>Non-followers</span></div>
+            <div class="bar-label"><span>Posts</span><span>158</span></div>
+            <div class="track"><span style="width: 96%;"></span></div>
+            <div class="bar-label"><span>Reels</span><span>1</span></div>
+            <div class="track"><span style="width: 6%;"></span></div>
+          </article>
+        </div>
+
+        <aside class="text-card">
+          <h2>Analytics</h2>
+          <p>I used the Instagram insights to determine how many people view the amount of accounts reached and what type of posting is successful.</p>
+          <img src="logo_lavendar-8.png" alt="" class="mini-logo">
+        </aside>
+      </div>
+
+      <div class="post-overview">
+        <div class="post-shot">
+          <img src="recreation_socialpost.png" alt="CSUMB Recreation Center rental pricing social media carousel">
+        </div>
+
+        <article class="overview">
+          <h2>Overview</h2>
+          <p><strong>Client:</strong> Carlos Espinoza and Linsey Copple</p>
+          <p><strong>Goal:</strong> Create a post that showcases the prices of each of the rental options for students to be aware of their prices.</p>
+          <p><strong>Total of 142 likes, 5 reposts, 96 shares</strong></p>
+          <a class="button" href="index.html#social">Back to Best Work <span aria-hidden="true">-&gt;</span></a>
+          <img src="logo_lavendar-8.png" alt="" class="mini-logo">
+        </article>
+      </div>
+
+      <div class="rental-grid" aria-label="Rental carousel examples">
+        <article class="rental-card">
+          <img src="wetsuits_prices.png" alt="Wetsuits pricing">
+        </article>
+        <article class="rental-card">
+          <img src="surf_bodyboard_prices.png" alt="Surf and bodyboard pricing">
+        </article>
+        <article class="rental-card">
+          <img src="bikes_prices.png" alt="Bikes pricing">
+        </article>
+        <article class="rental-card">
+          <img src="chair_coolers_prices.png" alt="Chairs and coolers pricing">
+        </article>
+        <article class="rental-card">
+          <img src="sleeping_bag_prices.png" alt="Sleeping bag pricing">
+        </article>
+        <article class="rental-card">
+          <img src="tents_prices.png" alt="Tent pricing">
+        </article>
+        <article class="rental-card">
+         <img src="backpack_stove_prices.png" alt="Backpack and stove pricing">
+        </article>
+        <article class="rental-card">
+          <img src="visit_rec_post.png" alt="Visit our Rec desk">
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section" id="asian-liver-center" aria-labelledby="asian-liver-title">
+      <h2 class="project-title" id="asian-liver-title">Asian Liver Center Stanford University of Medicine | Social Media</h2>
+
+      <div class="case-grid alc-top-grid">
+        <article class="donut-card" aria-label="Asian Liver Center Instagram analytics mockup">
+          <div class="donut">
+            <div class="donut-value">
+              <span>Views</span>
+              <strong>3,300</strong>
+            </div>
+          </div>
+          <div class="donut-stats">
+            <div><span>Followers</span><strong>53.8%</strong></div>
+            <div><span>Non-followers</span><strong>46.2%</strong></div>
+          </div>
+          <div class="donut-bottom">
+            <span>Accounts reached</span>
+            <strong>385</strong>
+          </div>
+        </article>
+
+        <aside class="text-card">
+          <h2>Analytics</h2>
+          <p>I used the Instagram insights to determine how many people view the amount of accounts reached.</p>
+          <img src="logo_lavendar-8.png" alt="" class="mini-logo">
+        </aside>
+      </div>
+
+      <div class="post-overview">
+        <article class="instagram-card">
+          <img src="lunar_new_year_interns.png" alt="Asian Liver Center booth Instagram post">
+        </article>
+
+        <article class="overview">
+          <h2>Overview</h2>
+          <p><strong>Client:</strong> Jasmine Koon and social page</p>
+          <p><strong>Goal:</strong> Photoshop the image so the boy in the middle has the same T-shirt as everyone else in the photo.</p>
+          <p><strong>Total of 43 likes and 1 comment</strong></p>
+          <img src="logo_lavendar-8.png" alt="" class="mini-logo">
+        </article>
+      </div>
+
+      <div class="alc-pair" aria-label="Asian Liver Center booth photo examples">
+        <article class="alc-photo">
+          <img src="lunar_new_year_img.jpg" alt="Asian Liver Center edited booth photo">
+        </article>
+        <article class="alc-photo">
+          <img src="unedited_photo.JPG" alt="Asian Liver Center original booth photo">
+        </article>
+      </div>
+
+      <div class="post-overview">
+        <article class="overview">
+          <h2>Overview</h2>
+          <p><strong>Client:</strong> Jasmine Koon and social page</p>
+          <p><strong>Goal:</strong> Photoshop the image so the girl around the middle has the same T-shirt as everyone else in the photo.</p>
+          <p><strong>Total of 23 likes</strong></p>
+          <img src="logo_lavendar-8.png" alt="" class="mini-logo">
+        </article>
+
+        <article class="instagram-card">
+          <img src="banner_post.png" alt="Asian Liver Center banner Instagram post">
+        </article>
+      </div>
+
+      <div class="alc-pair" aria-label="Asian Liver Center banner photo examples">
+        <article class="alc-photo">
+          <img src="unedited_banner_photo.jpeg" alt="Asian Liver Center banner before editing">
+        </article>
+        <article class="alc-photo">
+          <img src="bannerhangup.jpg" alt="Asian Liver Center banner after editing">
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section" id="boxing-strong" aria-labelledby="boxing-strong-title">
+      <h2 class="project-title" id="boxing-strong-title">Boxing Strong | Social Media</h2>
+
+      <div class="boxing-top-grid">
+        <div class="boxing-docs" aria-label="Boxing Strong marketing plan samples">
+          <article class="boxing-doc">
+            <h3>Marketing Plan For Boxing Strong Therapy</h3>
+            <p><strong>Objective:</strong> To attract new customers who have Parkinson's disease and kids who have autism spectrum disorder.</p>
+            <p><strong>Target Audience:</strong> Kids who have ASD and people who have Parkinson's disease.</p>
+            <p><strong>Strategies:</strong> Social media marketing, promotions, and possible collaborations.</p>
+            <span class="highlight-line highlight-green">Central Coast Language and Learning Center</span>
+            <span class="highlight-line highlight-orange">Monterey Therapy Center</span>
+            <span class="highlight-line highlight-green">Monterey County Office of Education</span>
+          </article>
+
+          <article class="boxing-highlight">
+            <h3>Possible Collaborations</h3>
+            <span class="highlight-line highlight-green">Create a comfortable and safe environment where clients can communicate and learn social skills.</span>
+            <span class="highlight-line highlight-green">Monterey County Office of Education has programs focused on helping kids on the autism spectrum.</span>
+            <span class="highlight-line highlight-orange">Monterey Therapy Center focuses on coaching and consulting for kids on the autism spectrum.</span>
+            <p>These are companies that Boxing Strong could collaborate with or advertise to because they support kids who are autistic and adults with Parkinson's disease.</p>
+          </article>
+        </div>
+
+        <aside class="text-card">
+          <h2>Marketing Plan</h2>
+          <p>I created a marketing plan to promote the Boxing Strong Therapy Program to spread awareness about the program for kids who have autism and people who have Parkinson's Disease.</p>
+        </aside>
+      </div>
+
+      <div class="post-overview">
+        <article class="instagram-card">
+          <img src="autism_post.png" alt="Boxing Strong Autism Instagram post">
+        </article>
+
+        <article class="overview">
+          <h2>Overview</h2>
+          <p><strong>Client:</strong> Masha Cavazos</p>
+          <p><strong>Goal:</strong> Create social media posts and a Google Marketing ad for the new program the Boxing Strong Therapy to showcase classes for both autism and Parkinson's Disease</p>
+          <p><strong>Total of 23 likes</strong></p>
+        </article>
+      </div>
+
+      <div class="post-overview boxing-wide-row">
+        <article class="boxing-promo">
+          <img src="autism_insta.png" alt="Boxing Strong Autism social media post">
+        </article>
+
+        <article class="boxing-banner">
+          <img src="promotion_autism.jpg" alt="Boxing Strong Autism promotion">
+        </article>
+      </div>
+
+      <div class="post-overview boxing-final-row">
+        <article class="boxing-bottle">
+          <img src="waterbottle_post.png" alt="Boxing Strong water bottle social media post">
+        </article>
+
+        <article class="instagram-card">
+          <img src="parkinson's_post.png" alt="Boxing Strong Parkinson's social media post">
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-wrap">
+      <div>
+        <h2>Contact Me</h2>
+        <div class="contact-lines">
+          <a href="mailto:jaschinn03@gmail.com">Email: jaschinn03@gmail.com</a>
+          <a href="https://www.linkedin.com/in/jasmine-chinn/">LinkedIn: https://www.linkedin.com/in/jasmine-chinn/</a>
+          <a href="https://www.instagram.com/jc_designs25/">Instagram: @jc_designs25</a>
+        </div>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="brand.html">Brand</a>
+          <a href="socialmedia.html">Social Media</a>
+          <a href="print.html">Print</a>
+          <a href="uxandui.html">UX/ UI</a>
+          <a href="animation.html">Animation</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

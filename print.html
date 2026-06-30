@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Print | Jasmine Chinn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #3f437d;
+      --violet: #6767b4;
+      --violet-dark: #4a4b92;
+      --violet-soft: #f1f0fb;
+      --line: #c8c8ee;
+      --shadow: 0 10px 22px rgba(64, 66, 126, 0.2);
+      --small-shadow: 0 7px 18px rgba(64, 66, 126, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Poppins, "Avenir Next", Avenir, "Trebuchet MS", Arial, sans-serif;
+      background: linear-gradient(180deg, #fdfcff 0%, #f7f7fc 48%, #ffffff 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 2px solid rgba(103, 103, 180, 0.24);
+      background: rgba(255, 252, 255, 0.92);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 5px 18px rgba(64, 66, 126, 0.08);
+    }
+
+    .nav-wrap {
+      width: min(1130px, calc(100% - 32px));
+      min-height: 86px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: max-content;
+    }
+
+    .mark {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(14px, 2.5vw, 34px);
+      font-weight: 700;
+      color: var(--violet-dark);
+    }
+
+    .nav-links > a,
+    .nav-trigger {
+      display: grid;
+      justify-items: center;
+      gap: 4px;
+      color: inherit;
+      font-size: 0.98rem;
+      line-height: 1.05;
+      transition: transform 180ms ease, color 180ms ease;
+    }
+
+    .nav-links > a:hover,
+    .nav-links > a:focus-visible,
+    .nav-trigger:hover,
+    .nav-trigger:focus-visible {
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .nav-links svg {
+      width: 24px;
+      height: 24px;
+      stroke-width: 1.8;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .nav-label::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: translateY(-2px) rotate(45deg);
+    }
+
+    .dropdown {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 14px);
+      width: 205px;
+      display: grid;
+      gap: 5px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: var(--small-shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 8px);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .dropdown::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -16px;
+      height: 16px;
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--violet-dark);
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.15;
+      text-align: left;
+    }
+
+    .dropdown a:hover,
+    .dropdown a:focus-visible {
+      color: var(--ink);
+      background: var(--violet-soft);
+      outline: none;
+    }
+
+    .nav-item:hover .dropdown,
+    .nav-item:focus-within .dropdown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+
+    main {
+      width: min(1060px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 80px;
+    }
+
+    .page-title {
+      margin: 0 0 20px;
+      color: var(--violet);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.05;
+      text-align: center;
+      font-weight: 900;
+    }
+
+    .case-section {
+      scroll-margin-top: 120px;
+    }
+
+    #recreation-center {
+      margin-top: 68px;
+    }
+
+    .section-title {
+      margin: 0 0 16px;
+      color: var(--violet);
+      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .print-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .print-grid + .section-title {
+      margin-top: 52px;
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: var(--shadow);
+    }
+
+    .media-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 170px;
+      object-fit: cover;
+    }
+
+    .contain-card img {
+      object-fit: contain;
+      padding: 10px;
+      background: #ffffff;
+    }
+
+    .text-card {
+      display: grid;
+      align-content: center;
+      padding: 28px 30px;
+    }
+
+    .text-card h3 {
+      margin: 0 0 8px;
+      color: var(--violet);
+      font-size: 1.35rem;
+      line-height: 1.1;
+      font-weight: 900;
+    }
+
+    .text-card p {
+      margin: 0;
+      color: var(--violet);
+      font-size: clamp(1rem, 2vw, 1.32rem);
+      line-height: 1.32;
+      font-weight: 700;
+    }
+
+    .mini-logo {
+      width: 54px;
+      margin: 24px auto 0;
+      opacity: 0.78;
+    }
+
+    .span-3 {
+      grid-column: span 3;
+    }
+
+    .span-4 {
+      grid-column: span 4;
+    }
+
+    .span-5 {
+      grid-column: span 5;
+    }
+
+    .span-6 {
+      grid-column: span 6;
+    }
+
+    .span-7 {
+      grid-column: span 7;
+    }
+
+    .span-12 {
+      grid-column: span 12;
+    }
+
+    .wide-banner img {
+      min-height: 85px;
+    }
+
+    .book-card img {
+      min-height: 250px;
+    }
+
+    .pullup-main img {
+      min-height: 570px;
+    }
+
+    .pullup-small img {
+      min-height: 360px;
+    }
+
+    .sticker-card img {
+      min-height: 410px;
+    }
+
+    .shirt-photo img {
+      min-height: 390px;
+    }
+
+    .shirt-mockup img {
+      min-height: 300px;
+    }
+
+    .shirt-design img {
+      min-height: 330px;
+    }
+
+    #first-night-monterey {
+      margin-top: 72px;
+    }
+
+    .poster-main img {
+      min-height: 720px;
+    }
+
+    .poster-card img {
+      min-height: 420px;
+    }
+
+    .button-card img {
+      min-height: 520px;
+    }
+
+    .first-night-doc img {
+      min-height: 330px;
+    }
+
+    .brief-card img {
+      min-height: 620px;
+    }
+
+    #first-night-monterey .print-grid {
+      grid-auto-flow: dense;
+    }
+
+    #first-night-monterey .poster-main {
+      grid-column: 1 / span 6;
+    }
+
+    #first-night-monterey .first-night-overview {
+      grid-column: 7 / span 6;
+    }
+
+    #first-night-monterey .button-card {
+      grid-column: 1 / span 6;
+      grid-row: span 2;
+    }
+
+    #first-night-monterey .final-poster {
+      grid-column: 7 / span 3;
+    }
+
+    #first-night-monterey .button-concepts {
+      grid-column: 10 / span 3;
+    }
+
+    #first-night-monterey .poster-draft-one {
+      grid-column: 7 / span 3;
+    }
+
+    #first-night-monterey .poster-draft-two {
+      grid-column: 10 / span 3;
+    }
+
+    #first-night-monterey .icon-sketches {
+      grid-column: 1 / span 3;
+    }
+
+    #first-night-monterey .poster-research {
+      grid-column: 4 / span 3;
+    }
+
+    #first-night-monterey .color-study {
+      grid-column: 7 / span 3;
+    }
+
+    #first-night-monterey .design-brief {
+      grid-column: 10 / span 3;
+    }
+
+    .site-footer {
+      background: linear-gradient(180deg, #6162aa 0%, #9292c9 100%);
+      color: white;
+    }
+
+    .footer-wrap {
+      width: min(1120px, calc(100% - 32px));
+      min-height: 220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      align-items: center;
+      gap: 40px;
+      padding: 34px 0;
+    }
+
+    .site-footer h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 3vw, 2.35rem);
+      line-height: 1.05;
+    }
+
+    .contact-lines {
+      display: grid;
+      gap: 8px;
+      font-weight: 800;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 44px;
+      max-width: 290px;
+      font-weight: 800;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .nav-wrap {
+        min-height: auto;
+        padding: 16px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .nav-links > a,
+      .nav-trigger {
+        min-width: 72px;
+        font-size: 0.83rem;
+      }
+
+      .dropdown {
+        left: 0;
+        transform: translate(0, 8px);
+      }
+
+      .nav-item:hover .dropdown,
+      .nav-item:focus-within .dropdown {
+        transform: translate(0, 0);
+      }
+
+      .print-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .span-3,
+      .span-4,
+      .span-5,
+      .span-6,
+      .span-7,
+      .span-12,
+      #first-night-monterey .poster-main,
+      #first-night-monterey .first-night-overview,
+      #first-night-monterey .button-card,
+      #first-night-monterey .final-poster,
+      #first-night-monterey .button-concepts,
+      #first-night-monterey .poster-draft-one,
+      #first-night-monterey .poster-draft-two,
+      #first-night-monterey .icon-sketches,
+      #first-night-monterey .poster-research,
+      #first-night-monterey .color-study,
+      #first-night-monterey .design-brief {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 620px) {
+      main,
+      .nav-wrap,
+      .footer-wrap {
+        width: min(100% - 22px, 1120px);
+      }
+
+      .print-grid,
+      .footer-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .mark {
+        width: 44px;
+        height: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Jasmine Chinn home">
+        <img src="logo_lavendar-8.png" alt="JC logo" class="mark">
+        <span class="brand-name">Jasmine Chinn</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Portfolio navigation">
+        <div class="nav-item">
+          <a class="nav-trigger" href="socialmedia.html" aria-haspopup="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 6h10v8H4z"></path><path d="M16 10h4v8h-8v-2"></path><path d="M7 18h3"></path></svg>
+            <span class="nav-label">Social Media</span>
+          </a>
+          <div class="dropdown" aria-label="Social media portfolio links">
+            <a href="socialmedia.html#recreation-center">Recreation Center</a>
+            <a href="socialmedia.html#asian-liver-center">Asian Liver Center</a>
+            <a href="socialmedia.html#boxing-strong">Boxing Strong</a>
+          </div>
+        </div>
+        <a href="uxandui.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"></rect><path d="M11 18h2"></path></svg>
+          <span>UX/UI</span>
+        </a>
+        <div class="nav-item">
+          <a class="nav-trigger" href="brand.html" aria-haspopup="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 20h4l11-11a3 3 0 0 0-4-4L4 16z"></path><path d="M13 7l4 4"></path></svg>
+            <span class="nav-label">Brand</span>
+          </a>
+          <div class="dropdown" aria-label="Brand portfolio links">
+            <a href="brand.html#sushi-kuma">Sushi Kuma</a>
+            <a href="brand.html#safe-harbor-center">Safe Harbor Center</a>
+            <a href="brand.html#holding-onto-hope">Holding onto Hope</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-trigger" href="print.html" aria-haspopup="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9V3h12v6"></path><rect x="5" y="13" width="14" height="8"></rect><path d="M4 9h16v7h-1M5 16H4"></path></svg>
+            <span class="nav-label">Print</span>
+          </a>
+          <div class="dropdown" aria-label="Print portfolio links">
+            <a href="print.html#asian-liver-center">Asian Liver Center</a>
+            <a href="print.html#recreation-center">Recreation Center</a>
+            <a href="print.html#first-night-monterey">First Night Monterey</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-trigger" href="animation.html" aria-haspopup="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+            <span class="nav-label">Animation</span>
+          </a>
+          <div class="dropdown" aria-label="Animation portfolio links">
+            <a href="animation.html#chinese-new-year">Chinese New Year</a>
+            <a href="animation.html#christmas">Christmas</a>
+            <a href="animation.html#world-hepatitis-day">World Hepatitis Day</a>
+            <a href="animation.html#hepatitis-testing-day">Hepatitis Testing Day</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="page-title">Print</h1>
+
+    <section class="case-section" id="asian-liver-center" aria-labelledby="alc-banner-title">
+      <h2 class="section-title" id="alc-banner-title">Asian Liver Center | Banner Design</h2>
+      <div class="print-grid">
+        <article class="card media-card span-6">
+          <img src="bannerhangup2_mockup.jpg" alt="Asian Liver Center annual banner hanging in public space">
+        </article>
+        <article class="card text-card span-6">
+          <h3>Overview</h3>
+          <p>Created a new annual banner for the Asian Liver Center, refining the layout through multiple iterations and using AI-generated inspiration and imagery to support the final design.</p>
+          <img src="logo_lavendar-8.png" alt="" class="mini-logo">
+        </article>
+        <article class="card media-card span-6 wide-banner">
+          <img src="ribbon_banner.png" alt="Asian Liver Center hepatitis B banner design">
+        </article>
+        <article class="card media-card span-6 wide-banner">
+          <img src="family_banner.png" alt="Asian Liver Center liver cancer prevention banner design">
+        </article>
+        <article class="card media-card span-12 wide-banner">
+          <img src="alc_banner_inspo.JPG" alt="Asian Liver Center long banner concept">
+        </article>
+      </div>
+
+      <h2 class="section-title">Asian Liver Center | Year in Review Book</h2>
+      <div class="print-grid">
+        <article class="card text-card span-5">
+          <h3>Overview</h3>
+          <p>Designed a new layout for the Asian Liver Center's Year in Review, highlighting events attended in China and refining the design through multiple iterations and ChatGPT as inspiration.</p>
+          <img src="logo_lavendar-8.png" alt="" class="mini-logo">
+        </article>
+        <article class="card media-card span-7 book-card">
+          <img src="YearinReview_mockup.jpg" alt="Asian Liver Center Year in Review book mockup">
+        </article>
+        <article class="card media-card contain-card span-6 book-card">
+          <img src="Edited_YIR.png" alt="Asian Liver Center Year in Review final spread">
+        </article>
+        <article class="card media-card contain-card span-6 book-card">
+          <img src="draft_YIR.png" alt="Asian Liver Center Year in Review draft spread">
+        </article>
+      </div>
+
+      <h2 class="section-title">Asian Liver Center | Pull Up Banner</h2>
+      <div class="print-grid">
+        <article class="card media-card span-5 pullup-main">
+          <img src="BannerALC_Roll-up_Mockup.jpg" alt="Asian Liver Center pull up banner mockup">
+        </article>
+        <article class="card text-card span-7">
+          <h3>Overview</h3>
+          <p>Designed a new layout for the Asian Liver Center's Pull up banner for events hosted by Asian Liver Center. I was assigned to select pictures of a family, elderly, children, and young adults who are considered to be affected by hepatitis B. I went through a couple of iterations to get approved of the final design.</p>
+          <img src="logo_lavendar-8.png" alt="" class="mini-logo">
+        </article>
+        <article class="card media-card contain-card span-4 pullup-small">
+          <img src="choosen_pullupbanner.png" alt="Asian Liver Center chosen pull up banner design">
+        </article>
+        <article class="card media-card contain-card span-4 pullup-small">
+          <img src="pullupbanner_2.png" alt="Asian Liver Center pull up banner iteration two">
+        </article>
+        <article class="card media-card contain-card span-4 pullup-small">
+          <img src="pullupbanner_3.png" alt="Asian Liver Center pull up banner iteration three">
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section" id="recreation-center" aria-labelledby="rec-stickers-title">
+      <h2 class="section-title" id="rec-stickers-title">Recreation Center | Stickers</h2>
+      <div class="print-grid">
+        <article class="card text-card span-6">
+          <h3>Overview</h3>
+          <p><strong>Client:</strong> Carlos Espinoza, Linsey Copple, and Recreation Student Staff</p>
+          <p><strong>Goal:</strong> Create stickers for 2026 Recreation Olympics that is an event only for Recreation Student Staff.</p>
+          <img src="logo_lavendar-8.png" alt="" class="mini-logo">
+        </article>
+        <article class="card media-card span-6 sticker-card">
+          <img src="Rec-Olympics-stickers.jpg" alt="Printed Recreation Olympics stickers">
+        </article>
+        <article class="card media-card contain-card span-6 sticker-card">
+          <img src="iterationsofsticker.png" alt="Recreation Olympics sticker design iterations">
+        </article>
+        <article class="card text-card span-6">
+          <h3>Thought Process</h3>
+          <p>I first sketched out a few ideas and vectorized them in Illustrator to showcase to my clients. We concluded the otters holding onto the trophy together was the best overall design.</p>
+          <img src="logo_lavendar-8.png" alt="" class="mini-logo">
+        </article>
+        <article class="card media-card contain-card span-3">
+          <img src="sketch_sticker1.JPG" alt="Recreation Olympics otter sticker sketch">
+        </article>
+        <article class="card media-card contain-card span-3">
+          <img src="sticker_sticker2.JPG" alt="Recreation Olympics sticker sketch with trophy">
+        </article>
+        <article class="card media-card contain-card span-6">
+          <img src="draft_iterations_sticker.png" alt="Recreation Olympics sticker draft iterations">
+        </article>
+      </div>
+
+      <h2 class="section-title">Recreation Center | T-shirt Design</h2>
+      <div class="print-grid">
+        <article class="card media-card span-5 shirt-photo">
+          <img src="t-shirt_team.jpg" alt="Recreation intramural champions holding T-shirts">
+        </article>
+        <article class="card text-card span-7">
+          <h3>Overview</h3>
+          <p><strong>Client:</strong> Carlos Espinoza, Rick Dawson and CSUMB Student participants</p>
+          <p><strong>Goal:</strong> Create new T-shirt for Intramural Champions that participate in Intramural Leagues that won the game against other students</p>
+          <img src="logo_lavendar-8.png" alt="" class="mini-logo">
+        </article>
+        <article class="card media-card span-6 shirt-mockup">
+          <img src="T-Shirt Mockup.jpg" alt="Intramural Champion T-shirt mockup">
+        </article>
+        <article class="card media-card contain-card span-3 shirt-design">
+          <img src="illustrator_design_choosen.jpg" alt="Intramural Champion chosen Illustrator design">
+        </article>
+        <article class="card media-card contain-card span-3 shirt-design">
+          <img src="draft_t-shirt_idea4.png" alt="Intramural Champion T-shirt design variation">
+        </article>
+        <article class="card media-card contain-card span-3 shirt-design">
+          <img src="drat_t-shirt_idea1.png" alt="Intramural Champion T-shirt draft idea one">
+        </article>
+        <article class="card media-card contain-card span-3 shirt-design">
+          <img src="draft_t-shirt_idea2.png" alt="Intramural Champion T-shirt draft idea two">
+        </article>
+        <article class="card media-card contain-card span-3 shirt-design">
+          <img src="draft_t-shirt_idea3.png" alt="Intramural Champion T-shirt draft idea three">
+        </article>
+        <article class="card media-card contain-card span-3 shirt-design">
+          <img src="sketches_t-shirt.JPG" alt="Intramural Champion T-shirt sketches">
+        </article>
+      </div>
+    </section>
+    <section class="case-section" id="first-night-monterey" aria-labelledby="first-night-title">
+      <h2 class="section-title" id="first-night-title">First Night Monterey Celebration of the Arts | Poster Design</h2>
+      <div class="print-grid">
+        <article class="card media-card contain-card span-6 poster-main">
+          <img src="printed_poster_version.jpg" alt="First Night Monterey 2026 poster design">
+        </article>
+        <article class="card text-card span-6 first-night-overview">
+          <h3>Overview</h3>
+          <p>Designed a new layout for First Night Monterey's New Year's Eve Celebration of the Arts, exploring poster concepts, button designs, color direction, and event research to create a lively final design.</p>
+          <img src="logo_lavendar-8.png" alt="" class="mini-logo">
+        </article>
+        <article class="card media-card span-6 button-card">
+          <img src="Pin_Button_FirstNightMonterey.jpg" alt="First Night Monterey button mockups">
+        </article>
+        <article class="card media-card contain-card span-3 poster-card final-poster">
+          <img src="First_night_draft.png" alt="First Night Monterey final poster">
+        </article>
+        <article class="card media-card contain-card span-3 poster-card button-concepts">
+          <img src="button_concepts_monterey.png" alt="First Night Monterey button concepts">
+        </article>
+        <article class="card media-card contain-card span-3 first-night-doc poster-draft-one">
+          <img src="draft_poster_monterey_idea1.png" alt="First Night Monterey draft poster idea one">
+        </article>
+        <article class="card media-card contain-card span-3 first-night-doc poster-draft-two">
+          <img src="draft_concept_poster_idea2.png" alt="First Night Monterey draft poster idea two">
+        </article>
+        <article class="card media-card contain-card span-3 first-night-doc icon-sketches">
+          <img src="sketches_icons_monterey.png" alt="First Night Monterey icon sketches">
+        </article>
+        <article class="card media-card contain-card span-3 first-night-doc poster-research">
+          <img src="moodboards_firstnight_posters.png" alt="First Night Monterey poster research moodboard">
+        </article>
+        <article class="card media-card contain-card span-3 first-night-doc color-study">
+          <img src="color_scheme_stars.png" alt="First Night Monterey color and star research">
+        </article>
+        <article class="card media-card contain-card span-3 brief-card design-brief">
+          <img src="design_brief_firstnight.png" alt="First Night Monterey design brief">
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-wrap">
+      <div>
+        <h2>Contact Me</h2>
+        <div class="contact-lines">
+          <a href="mailto:jaschinn03@gmail.com">Email: jaschinn03@gmail.com</a>
+          <a href="https://www.linkedin.com/in/jasmine-chinn/">LinkedIn: https://www.linkedin.com/in/jasmine-chinn/</a>
+          <a href="https://www.instagram.com/jc_designs25/">Instagram: @jc_designs25</a>
+        </div>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="brand.html">Brand</a>
+          <a href="socialmedia.html">Social Media</a>
+          <a href="print.html">Print</a>
+          <a href="uxandui.html">UX/ UI</a>
+          <a href="animation.html">Animation</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
